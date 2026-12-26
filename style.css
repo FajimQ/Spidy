@@ -2,6 +2,9 @@
     box-sizing: border-box;
 }
 
+.home h1{ font-size: clamp(2.8rem, 11vw, 100px); }
+.card{ overflow: hidden; }
+
 body{
     background-color: #F0F0F0;
     margin: 0 ;
@@ -83,8 +86,9 @@ header li{
     position: relative;
     z-index: 2;
     min-height: 100svh;
-    display: grid;
-    place-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background-color: #F0F0F0;
 }
 
@@ -139,6 +143,55 @@ header li{
     margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
+.social-links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(Images/Vectors/Desktop\ -\ 6.svg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: top left;
+    background-repeat: no-repeat;
+    width: auto;
+    margin: 0 -20px;
+    height: 120px;
+    gap: 20px;
+}
+
+.social-links img, 
+.social-links .whatsapp{
+    transform: rotate(20deg);
+    height: 30px;
+    width: 30px;
+    border-radius: 20px;
+}
+
+.social-links .whatsapp{
+    transform: rotate(-40deg);
+    transform: translate(50px, 10px);
+
+}
+
+.home .cta,
+.contacts button{
+    display: inline-block;
+    cursor: pointer;
+    transition: translate 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.home .cta:hover,
+.contacts button:hover,
+.home .cta:focus-visible,
+.contacts button:focus-visible{
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px blue;
+}
+
+.home .cta:active,
+.contacts button:active{
+    transform: translateY(0);
+}
+
 .home .cta{
     background-color: black;
     color: white;
@@ -146,15 +199,29 @@ header li{
     border-radius: 20px;
     border: none;
     text-decoration: none;
+    transition: translate 0.3s ease-in-out;
+}
+
+.home.cta:hover{
+    transform: translate(-5px);
 }
 
 html{
     scroll-behavior: smooth;
 }
 
+.inputs{
+    width: 100%;
+    max-width: 500px;
+    max-height: 500px;
+    margin: 0 auto;
+}
+
 .inputs h3{
     text-align: left;
 }
+
+
 
 .contacts textarea{
     height: 100px;
@@ -291,4 +358,32 @@ header li:hover{
 .inner-card{
     width: var(--w);
     padding: 30px;
+}
+
+@media (max-width: 700px){
+    header{ font-size: 15px; padding: 3px 6px; }
+    header ul{ flex-direction: column; }
+    header div{ flex-wrap: wrap; justify-content: center; }
+    header li{ margin: 2px; padding: 6px 8px; }
+
+    .home{ background-position: center; }
+
+    .eggs{ flex-direction: column; }
+    .eggs::before{ display: none; }
+    .egg{ margin: 20px 0; }
+
+    .card{
+        --w: min(85vw, 460px);
+        width: var(--w);
+        height: 0;
+        transform-origin: top;
+        transition: height 0.6s, transform 0.6s, visibility 0.6s;
+    }
+    .card.show{ height: 300px; }
+
+    .social-links{ height: 80px; }
+    .social-links .whatsapp{ transform: translate(0, 0); }
+
+    .contacts h1{ font-size: 40px; }
+    .contacts h2{ font-size: 18px; }
 }
