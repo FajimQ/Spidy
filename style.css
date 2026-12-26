@@ -15,14 +15,14 @@ img, svg {
 
 section{
     width: 100%;
-    padding: clamp (48px, 8vh, 96px) 20px;
+    padding: clamp(48px, 8vh, 96px) 20px;
 }
 
 header{
     position: sticky;
     top: 0;
     z-index: 1000;
-    padding: 3px, 13px, 3px, 13px;
+    padding: 3px 13px;
     border-bottom: black 1px solid;
     background-color: white;
     font-size: 20px;
@@ -45,8 +45,15 @@ header ul{
     width: 100px;
 }
 
+header a{
+    text-decoration: none;
+    color: black;
+}
+
 header div{
     display: flex;
+    text-decoration: none;
+    color: black;
 }
 
 header li{
@@ -86,6 +93,15 @@ header li{
     font-size: 50px;
 }
 
+.contacts button{
+    margin-top: 20px;
+    background-color: black;
+    color: white;
+    padding: 8px 12px 8px 12px;
+    border-radius: 20px;
+    border: none;
+    text-decoration: none;
+}
 .projects{
     position: relative;
     z-index: 2;
@@ -95,6 +111,7 @@ header li{
     display: flex;
     flex-direction: column;
 }
+
 
 .projects > div{
     display: flex;
@@ -122,17 +139,156 @@ header li{
     margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
-.home button{
+.home .cta{
     background-color: black;
     color: white;
     padding: 8px 12px 8px 12px;
     border-radius: 20px;
     border: none;
+    text-decoration: none;
 }
 
-.contacts input{
+html{
+    scroll-behavior: smooth;
+}
+
+.inputs h3{
+    text-align: left;
+}
+
+.contacts textarea{
+    height: 100px;
+    resize: none;
+}
+
+.contacts input,
+.contacts textarea{
     width: 100%;
     padding: 5px 8px 5px 8px;
     border-radius: 10px;
     border: black 1px solid;
+}
+
+.eggs{
+    min-height: 340px;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: none;
+}
+header li{
+    padding: 10px 12px;
+    transition: background-color 0.3s ease-in;
+    border-radius: 10px;
+}
+
+header li:hover{
+    background-color: #F0F0F0;
+   
+}
+
+.about{
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    position: relative;
+    z-index: 1;
+    background-color: rgb(201, 201, 201);
+}
+
+.about h1{
+     font-family: "Sedgwick Ave Display", cursive, sans-serif;
+}
+
+.egg{
+    position: relative;
+    background-color: transparent;
+    border: none;
+    flex-shrink: 0;
+    margin: 0 25px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.egg span{
+    position: absolute;
+    color: white;
+    top: 100%;
+    left: 0;
+    right: 0;
+}
+
+
+
+.chip{
+    transition: transform 0.4s, opcatity 0.4s;
+}
+
+.hatched .chip{
+    transform: translate(18px, -12px) rotate(12deg);
+    opacity: 0;
+}
+.eggs::before{
+    content: "";
+    position: absolute;
+    background-color: white;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+}
+
+.egg svg{
+    transition: filter 0.3s;
+}
+
+@keyframes shake{
+    0%, 100% {transform: rotate(0deg);}
+    25% {transform: rotate(-8deg);}
+    75% {transform: rotate(8deg);}
+}
+
+.egg:hover svg,
+.egg:focus-visible svg{
+    cursor: pointer;
+    filter: drop-shadow(0px 0px 4px blue);
+    animation: shake 0.4s ease-in-out infinite;
+}
+
+.egg .wiggle svg{
+    animation: shake 0.25s ease-in-out 2;
+}
+
+.egg .hatched:hover svg{
+    animation: none;
+}
+
+
+.card{
+    --w: min(460px, 70vw);
+    position: relative;
+    color: black;
+    background-color: white;
+    border-radius: 40px;
+    width: 0px;
+    height: 300px;
+    transform: scale(0.1);
+    visibility: hidden;
+    flex-shrink: 0;
+    transform-origin: left center;
+    transition: width 0.6s, scale 0.6s, height 0.6s;
+}
+
+.card.show{
+    visibility: visible;
+    transform: scale(1);
+    width: var(--w);
+}
+
+.inner-card{
+    width: var(--w);
+    padding: 30px;
 }

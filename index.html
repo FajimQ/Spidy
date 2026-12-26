@@ -12,52 +12,91 @@
 <body>
     <header>
         <ul>
-            <img src="Images/Logo/Frame 7.svg" alt="Spidy" class="logo">
+            <a href="#top"><img src="Images/Logo/Frame 7.svg" alt="Spidy" class="logo"></a>
             <div>
-                <li>Our Work</li>
-                <li>Contact Us</li>
+                <a href="#top"><li>Home</li></a>
+                <a href="#projects"><li>Our Work</li></a>
+                <a href="#about"><li>About Us</li></a>
+                <a href="#contacts"><li>Contact Us</li></a>
             </div>
         </ul>
     </header>
-    <section class="home">
+    <section class="home" id="home">
         <div>
             <h1>SPiDy is HERE</h1>
             <h2>Websites for local businesses</h2>
             <h2>Need a website?</h2>
-            <button>Get a free homepage mock-up</button>
+            <a href="#contacts" class="cta">Get a free homepage mock-up</a>
         </div>
     </section>
-   <section  class="projects">
+   <section  class="projects" id="projects">
     <div>
         <h1>Conceptual Projects</h1>
         <div class="eggs">
-            <button class="egg">
-                <svg viewBox="0 0 100 100">
-                    <path class="egg-top" d="50 50" fill="white">
+            <button class="egg" aria-expanded="false">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                    <path fill="white" d="M50 8 C35 8 22 35 22 57 C22 76 34 88 50 88 C66 88 78 76 78 57 C78 52 77 47 76 42 L62 46 L64 32 L52 30 L56 18 Z"/>
+            <path class="chip" fill="white" d="M50 8 L56 18 L52 30 L64 32 L62 46 L76 42 C72 25 62 8 50 8 Z"/>
                 </svg>
+                <span>Project 1</span>
             </button>
+            <div class="card">
+                <div class="inner-card">
+                    <p>Project name</p>
+                    <p>Project description</p>
+                </div>
+            </div>
+            <button class="egg" aria-expanded="false">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                     <path fill="white" d="M50 8 C35 8 22 35 22 57 C22 76 34 88 50 88 C66 88 78 76 78 57 C78 52 77 47 76 42 L62 46 L64 32 L52 30 L56 18 Z"/>
+            <path class="chip" fill="white" d="M50 8 L56 18 L52 30 L64 32 L62 46 L76 42 C72 25 62 8 50 8 Z"/>
+                </svg>
+                <span>Project 2</span>
+            </button>
+            <div class="card">
+                <div class="inner-card">
+                    <p>Project name</p>
+                    <p>Project description</p>
+                </div>
+            </div>
         </div>
         <div class="footer-cont">
             <h3>Click on the eggs for it to hatch!</h3>
         </div>
     </div>
    </section>
+
+   <section class="about" id="about">
+    <h1>About Us</h1>
+    <div class="content">
+        about us goes here
+    </div>
+   </section>
     
-   <section class="contacts">
+   <section class="contacts" id="contacts">
     <div>
         <div class="cheader">
             <h1>Contact Us!</h1>
             <h2>Need a website? Have any questions? Contact us!</h2>
+            <div class="social-links">
+                
+            </div>
         </div>
-      
-        <h3>Name</h3>
+        
+        <div class="inputs">
+            <h3>Name</h3>
         <input type="search" name="" id="">
         <h3>Email</h3>
         <input type="search" name="" id="">
         <h3>Message</h3>
-        <input type="search" name="" id="">
+        <textarea name="" id=""></textarea>
+        <button>Send</button>
+        </div>
+        
     </div>
    </section>
 
 </body>
+
+<script src="script.js"></script>
 </html>
